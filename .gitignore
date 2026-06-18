@@ -1,2 +1,11 @@
 .idea
 __pycache__
+
+# Generated dividend report output
+dividend_fx_report.xlsx
+*.xlsx
+
+# Personal data exports (keep the committed example only)
+dividends.csv
+*-processed.csv
+*-processed-23-24.csv

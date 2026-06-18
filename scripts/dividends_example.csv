@@ -1,0 +1,7 @@
+payment_date,stock_name,currency,amount
+25/06/2025,Example FTSE 100 ETF GBP,GBP,100.00
+24/09/2025,Example FTSE 100 ETF GBP,GBP,80.00
+25/06/2025,Example S&P 500 ETF USD,USD,150.00
+01/10/2025,Example All-World ETF USD,USD,120.50
+02/07/2025,Example Europe ETF EUR,EUR,90.25
+01/10/2025,Example Europe ETF EUR,EUR,60.00
