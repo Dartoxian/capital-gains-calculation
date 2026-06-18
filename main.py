@@ -175,19 +175,23 @@ if __name__ == "__main__":
                     writer.writerow(t.to_csv_record())
                 writer.writerow({})
 
-        output = args.path.replace(".csv", "-processed-23-24.csv")
-        print(f"Writing output to {output}")
-        with open(output, "w") as out_f:
-            writer = csv.DictWriter(out_f, list(holdings.values())[0].transactions[0].to_csv_record().keys())
-            for h in holdings.values():
-                relevant_transactions = [
-                    t for t in h.transactions
-                    if datetime(2023, 4, 6) <= t.transaction_date <= datetime(2024, 4, 5)
-                ]
-                if not relevant_transactions:
-                    continue
-                writer.writerow({"Transaction date": f"{h._symbol} has S104 pool of {h.pool_quantity} at {h.pool_average_price_gbp.__format__('.2f')} on {datetime.now().strftime('%Y-%m-%d')}"})
-                writer.writeheader()
-                for t in relevant_transactions:
-                    writer.writerow(t.to_csv_record())
-                writer.writerow({})
+        for start_year in (2023, 2024, 2025):
+            year_start = datetime(start_year, 4, 6)
+            year_end = datetime(start_year + 1, 4, 5)
+            label = f"{str(start_year)[2:]}-{str(start_year + 1)[2:]}"
+            output = args.path.replace(".csv", f"-processed-{label}.csv")
+            print(f"Writing output to {output}")
+            with open(output, "w") as out_f:
+                writer = csv.DictWriter(out_f, list(holdings.values())[0].transactions[0].to_csv_record().keys())
+                for h in holdings.values():
+                    relevant_transactions = [
+                        t for t in h.transactions
+                        if year_start <= t.transaction_date <= year_end
+                    ]
+                    if not relevant_transactions:
+                        continue
+                    writer.writerow({"Transaction date": f"{h._symbol} has S104 pool of {h.pool_quantity} at {h.pool_average_price_gbp.__format__('.2f')} on {datetime.now().strftime('%Y-%m-%d')}"})
+                    writer.writeheader()
+                    for t in relevant_transactions:
+                        writer.writerow(t.to_csv_record())
+                    writer.writerow({})
